@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UnderwritePro - Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        <div class="auth-logo">UnderwritePro</div>
+        <h2>Create Account</h2>
+        <p>Register to access the underwriting system</p>
+
+        <form id="registerForm">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="regEmail" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Create password" required minlength="6">
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="auth-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

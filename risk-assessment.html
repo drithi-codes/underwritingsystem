@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>UnderwritePro</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="applications.html">Applications</a>
+    <a class="active" href="risk-assessment.html">Risk Assessment</a>
+    <a href="guidelines.html">Guidelines</a>
+    <a href="decisions.html">Decisions</a>
+    <a href="policies.html">Policy Issuance</a>
+    <a href="documents.html">Documents</a>
+    <a href="reports.html">Reports</a>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<div class="main-content">
+    <header>
+        <div>
+            <h1>Risk Assessment</h1>
+            <p>Evaluate applicant risk factors</p>
+        </div>
+        <button onclick="toggleDarkMode()">Dark Mode</button>
+    </header>
+
+    <div class="content-card">
+        <h3>Calculate Risk Score</h3>
+
+        <form id="riskForm">
+            <label>Select Application</label>
+            <select id="riskApplication" required>
+                <option value="">Choose applicant</option>
+            </select>
+
+            <label>Health Risk</label>
+            <select id="healthRisk">
+                <option value="10">Low</option>
+                <option value="20">Medium</option>
+                <option value="30">High</option>
+            </select>
+
+            <label>Age Risk</label>
+            <select id="ageRisk">
+                <option value="10">Low</option>
+                <option value="20">Medium</option>
+                <option value="30">High</option>
+            </select>
+
+            <label>Financial Risk</label>
+            <select id="financialRisk">
+                <option value="10">Low</option>
+                <option value="20">Medium</option>
+                <option value="30">High</option>
+            </select>
+
+            <button type="submit">Calculate Risk</button>
+        </form>
+
+        <div id="riskResult"></div>
+    </div>
+
+    <div class="content-card">
+        <h3>Risk Assessment Records</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Applicant</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                    </tr>
+                </thead>
+                <tbody id="riskTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

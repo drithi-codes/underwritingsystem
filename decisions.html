@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>UnderwritePro</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="applications.html">Applications</a>
+    <a href="risk-assessment.html">Risk Assessment</a>
+    <a href="guidelines.html">Guidelines</a>
+    <a class="active" href="decisions.html">Decisions</a>
+    <a href="policies.html">Policy Issuance</a>
+    <a href="documents.html">Documents</a>
+    <a href="reports.html">Reports</a>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<div class="main-content">
+    <header>
+        <div>
+            <h1>Decision Management</h1>
+            <p>Review and manage underwriting decisions</p>
+        </div>
+        <button onclick="toggleDarkMode()">Dark Mode</button>
+    </header>
+
+    <div class="content-card">
+        <h3>Make a Decision</h3>
+
+        <form id="decisionForm">
+            <label>Application</label>
+            <select id="decisionApplication" required>
+                <option value="">Select Application</option>
+            </select>
+
+            <label>Underwriting Decision</label>
+            <select id="decisionType" required>
+                <option value="Approved">Approve</option>
+                <option value="Declined">Decline</option>
+                <option value="More Info Required">Request More Info</option>
+                <option value="Referred to Senior">Refer to Senior</option>
+                <option value="Counter Offer">Counter Offer</option>
+            </select>
+
+            <textarea id="decisionNote" placeholder="Enter decision notes"></textarea>
+
+            <button type="submit">Save Decision</button>
+        </form>
+    </div>
+
+    <div class="content-card">
+        <h3>Decision History</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application</th>
+                        <th>Applicant</th>
+                        <th>Decision</th>
+                        <th>Notes</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="decisionTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

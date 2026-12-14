@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications - UnderwritePro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>UnderwritePro</h2>
+    <a href="index.html">Dashboard</a>
+    <a class="active" href="applications.html">Applications</a>
+    <a href="risk-assessment.html">Risk Assessment</a>
+    <a href="guidelines.html">Guidelines</a>
+    <a href="decisions.html">Decisions</a>
+    <a href="policies.html">Policy Issuance</a>
+    <a href="documents.html">Documents</a>
+    <a href="reports.html">Reports</a>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<div class="main-content">
+    <header>
+        <div>
+            <h1>Application Management</h1>
+            <p>View and manage insurance applications</p>
+        </div>
+        <button onclick="toggleDarkMode()">Dark Mode</button>
+    </header>
+
+    <div class="content-card">
+        <h3>Add New Application</h3>
+
+        <form id="applicationForm" class="form-grid">
+            <input id="appName" placeholder="Applicant Name" required>
+            <input id="appEmail" type="email" placeholder="Email Address" required>
+
+            <select id="appType" required>
+                <option value="">Select Insurance Type</option>
+                <option>Life Insurance</option>
+                <option>Health Insurance</option>
+                <option>Vehicle Insurance</option>
+                <option>Property Insurance</option>
+            </select>
+
+            <input id="appAge" type="number" placeholder="Applicant Age" min="18" max="100" required>
+            <input id="appIncome" type="number" placeholder="Annual Income" min="0" required>
+            <input id="appCoverage" type="number" placeholder="Coverage Amount" min="1" required>
+
+            <button type="submit">Submit Application</button>
+        </form>
+    </div>
+
+    <div class="content-card">
+        <h3>All Applications</h3>
+
+        <div class="filter-row">
+            <input type="text" id="searchApplication" placeholder="Search applicant..." oninput="displayApplications()">
+
+            <select id="filterStatus" onchange="displayApplications()">
+                <option value="">All Statuses</option>
+                <option>Submitted</option>
+                <option>Under Review</option>
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Declined</option>
+                <option>More Info Required</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Applicant</th>
+                        <th>Type</th>
+                        <th>Age</th>
+                        <th>Risk</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="applicationTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

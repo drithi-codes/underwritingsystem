@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UnderwritePro - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>UnderwritePro</h2>
+    <a class="active" href="index.html">Dashboard</a>
+    <a href="applications.html">Applications</a>
+    <a href="risk-assessment.html">Risk Assessment</a>
+    <a href="guidelines.html">Guidelines</a>
+    <a href="decisions.html">Decisions</a>
+    <a href="policies.html">Policy Issuance</a>
+    <a href="documents.html">Documents</a>
+    <a href="reports.html">Reports</a>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your underwriting overview</p>
+        </div>
+        <button onclick="toggleDarkMode()">Dark Mode</button>
+    </header>
+
+    <h3>Overview</h3>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <p>Total Applications</p>
+            <h2 id="totalApplications">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Under Review</p>
+            <h2 id="reviewApplications">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Approved</p>
+            <h2 id="approvedApplications">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Declined</p>
+            <h2 id="declinedApplications">0</h2>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h3>Risk Analysis</h3>
+        <div id="riskSummary"></div>
+    </div>
+
+    <div class="content-card">
+        <h3>Recent Applications</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Applicant</th>
+                        <th>Insurance Type</th>
+                        <th>Risk</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentApplications"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

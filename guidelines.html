@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guidelines</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>UnderwritePro</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="applications.html">Applications</a>
+    <a href="risk-assessment.html">Risk Assessment</a>
+    <a class="active" href="guidelines.html">Guidelines</a>
+    <a href="decisions.html">Decisions</a>
+    <a href="policies.html">Policy Issuance</a>
+    <a href="documents.html">Documents</a>
+    <a href="reports.html">Reports</a>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<div class="main-content">
+    <header>
+        <div>
+            <h1>Underwriting Guidelines</h1>
+            <p>Manage underwriting rules and criteria</p>
+        </div>
+        <button onclick="toggleDarkMode()">Dark Mode</button>
+    </header>
+
+    <div class="content-card">
+        <h3>Add Guideline</h3>
+
+        <form id="guidelineForm">
+            <input id="guidelineTitle" placeholder="Guideline Title" required>
+
+            <select id="guidelineCategory">
+                <option>Health Insurance</option>
+                <option>Life Insurance</option>
+                <option>Vehicle Insurance</option>
+                <option>Property Insurance</option>
+            </select>
+
+            <textarea id="guidelineDescription" placeholder="Enter guideline details" required></textarea>
+
+            <button type="submit">Add Guideline</button>
+        </form>
+    </div>
+
+    <div class="content-card">
+        <h3>Available Guidelines</h3>
+        <div id="guidelineList"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
